@@ -2,9 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4ce30824-9294-40f4-ae9f-6ffbdf3f5f57
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stake Sheet Workbench</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -445,8 +442,40 @@ body:has(.polewrap) header{padding-left:16px;padding-right:16px}
 .sbk .nrd{font-size:12.5px;color:var(--mute)}
 .tw table.pt{table-layout:fixed;width:100%}.tw table.pt th:nth-child(2),.tw table.pt th:nth-child(3){width:98px}.sbk .tw table.pt th:nth-child(2){width:120px}.tw table.pt th:nth-child(4){width:44px}.tw table.pt input.pv{min-width:0}.tw table.pt td,.tw table.pt th{padding-left:6px;padding-right:6px}.tw table.pt td:first-child,.tw table.pt th:first-child{padding-left:34px;overflow-wrap:anywhere}.sbk table.pt td:first-child,.sbk table.pt th:first-child{padding-left:10px}.frow #fadd{margin-left:4px}
 .zmain .svs{max-height:calc(50vh - 90px);margin:0 auto}
+
+body.actopen .geotab,.geotab{top:calc(50% - 128px)}
+.geotab{background:#0E7C86}
+body.geoopen .acttab{right:var(--gw)}
+:root{--gw:60vw}
+.geo{position:fixed;top:0;right:0;bottom:0;width:var(--gw);background:var(--panel);border-left:1px solid var(--line);box-shadow:-10px 0 28px rgba(31,27,82,.18);z-index:30;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .2s ease,visibility .2s}
+.geo.open{transform:none;visibility:visible}
+.geo .acth{gap:14px}.geo .acth h2{margin-right:auto}
+.gseg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.gb{border:0;background:#fff;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--accent)}.gb.on{background:var(--accent);color:#fff}
+.gchk{font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer}
+.geomap{flex:1;min-height:0;position:relative;z-index:0;isolation:isolate;background:#E8EAF0}
+.geoleg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 14px;font-size:12.5px;border-top:1px solid var(--line);background:#fff}
+.geoleg span{display:flex;align-items:center;gap:6px}.geoleg i{width:12px;height:12px;border-radius:50%;border:2px solid;display:inline-block;box-sizing:border-box;background:radial-gradient(circle,currentColor 38%,transparent 42%)}
+.geoleg .gl{margin-left:auto;color:var(--mute)}
+.geomsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--mute);z-index:500;background:rgba(255,255,255,.85)}
+.geoh{animation:geop 1.4s ease-out infinite}@keyframes geop{0%{stroke-opacity:1}100%{stroke-opacity:.25}}
+@media (max-width:1179px){.geo{width:100vw}:root{--gw:100vw}}
+
+.aibub{position:fixed;right:18px;bottom:18px;transition:right .2s ease;z-index:29;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(31,27,82,.35);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.aibub[hidden]{display:none}body.actopen .aibub{right:calc(var(--aw) + 18px)}body.geoopen .aibub{right:calc(var(--gw) + 18px)}.imgrow{display:flex;align-items:center;gap:12px;margin:10px 0 2px}.imgrow .nrd{font-size:13px}.aicall{border:1px solid #F0C27B;background:#FFF6E5;border-radius:10px;padding:14px 16px;color:#7A4A06}.aicall b{display:block;margin-bottom:6px;font-size:15px}.aibub:hover{filter:brightness(1.15)}.aibub:focus-visible{outline:2px solid var(--tag);outline-offset:3px}
+.aiwin{position:fixed;left:3vw;right:3vw;top:4vh;bottom:4vh;z-index:45;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px rgba(20,18,60,.4);display:flex;flex-direction:column}
+.aiwin[hidden]{display:none}
+.aih{display:flex;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line)}.aih h2{margin:0;font-size:18px}.aiwarn{margin-right:auto;font-size:12.5px;color:#A4580B;background:#FFF3E0;border-radius:6px;padding:3px 8px}
+.aiset{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:#fff}.aiset[hidden]{display:none}.aiset label{display:flex;flex-direction:column;gap:3px;font-size:12.5px}.aiset input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;min-width:260px}
+.aib{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.aiL,.aiR{display:flex;flex-direction:column;min-height:0;padding:12px 16px}.aiR{border-left:1px solid var(--line)}
+.aibar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.aibar select{font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;max-width:260px}
+.aibar[hidden]{display:none}.aiout{flex:1;overflow:auto;font-size:14px;line-height:1.5}.aiout h3{font-size:15px;margin:14px 0 4px;color:var(--accent)}.aiout ul{margin:4px 0 8px;padding-left:20px}.aiout .aimeta{font-size:12px;color:var(--mute)}.aiout .aierr{color:var(--tag)}
+.aiimg{flex:1;overflow:auto;background:#EDEEF3;border-radius:8px;display:flex;align-items:flex-start;justify-content:center}.aiimg img{max-width:100%;cursor:zoom-in}.aiimg img.full{max-width:none;cursor:zoom-out}.aiimg .aimsg{margin:auto;padding:30px;text-align:center;color:var(--mute)}
+@media (max-width:900px){.aib{grid-template-columns:1fr;overflow:auto}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" defer></script>
 </head>
 <body>
 <header>
@@ -460,6 +489,21 @@ body:has(.polewrap) header{padding-left:16px;padding-right:16px}
   <button class="btn" id="calcBtn" aria-haspopup="dialog" title="Calculator" aria-label="Calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx=".8"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></button>
 </header>
 <button id="actBtn" class="acttab" aria-controls="act" aria-expanded="false">Activity</button>
+<button id="aiBub" class="aibub" type="button" aria-label="Katapult image analysis" title="Katapult image analysis" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="3.5"/><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1.2"/><path d="M2.5 12.5v3M21.5 12.5v3"/><circle cx="9" cy="13" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.3" fill="currentColor" stroke="none"/><path d="M9.5 16.3h5"/></svg></button>
+<div id="aiwin" class="aiwin" role="dialog" aria-label="Katapult image analysis" aria-hidden="true" hidden>
+ <div class="aih"><h2 id="aitl">Katapult image</h2><span class="aiwarn">AI observations, please verify. They never change a pole’s status.</span><button type="button" class="link" id="aiset">Settings</button><button type="button" class="link" id="aiclose">Close</button></div>
+ <div class="aiset" id="aisetbox" hidden><label>Gemini API key <input id="aikey" type="password" autocomplete="off" placeholder="Paste your key"></label><label>Model <input id="aimodel" list="aimodels" placeholder="gemini-2.5-flash"></label><datalist id="aimodels"><option value="gemini-2.5-flash"><option value="gemini-2.5-pro"></datalist><span class="nrd">Stored only in this browser. Anyone with this browser can use the key.</span></div>
+ <div class="aib">
+  <div class="aiL"><div class="aibar"><button type="button" class="btn" id="aigo">Analyze image</button><span id="aistat" class="nrd"></span></div><div id="aiout" class="aiout"></div></div>
+  <div class="aiR"><div class="aibar" hidden><button type="button" class="btn" id="aifold">Choose folder</button><button type="button" class="btn" id="aiup">Upload images</button><select id="aisel" aria-label="Image"></select><input type="file" id="aifiles" accept="image/*" multiple hidden><input type="file" id="aifolder" webkitdirectory multiple hidden></div><div id="aiimg" class="aiimg"></div></div>
+ </div>
+</div>
+<button id="geoBtn" class="acttab geotab" aria-controls="geo" aria-expanded="false" hidden>Geo</button>
+<aside id="geo" class="geo" aria-label="Geo map" aria-hidden="true">
+ <div class="acth"><h2>Geo map</h2><div class="gseg" role="group" aria-label="Map type"><button type="button" class="gb on" data-base="street" aria-pressed="true">Street</button><button type="button" class="gb" data-base="sat" aria-pressed="false">Satellite</button></div><label class="gchk"><input type="checkbox" id="geospans" checked> Spans</label><button class="link" id="geoclose">Close</button></div>
+ <div class="geomap" id="geomap"></div>
+ <div class="geoleg" id="geoleg"></div>
+</aside>
 <aside id="act" class="act" aria-label="Activity log" aria-hidden="true">
  <div class="acth"><h2>Activity log</h2><button class="link" id="actclose">Close</button></div>
  <div class="actt"><input id="actq" type="search" class="sq" placeholder="Search activity" aria-label="Search activity"><select id="actsort" aria-label="Sort activity"></select></div>
@@ -748,7 +792,7 @@ async function readKoe(file){
   if(rows.length<=(top?1:0)){skipped++;L("Skipped","nodes",r.__row,r,scid+": pole skipped, it has no cable heights");return}
   const nd=assignDrips(rows);drips+=nd;if(nd)L("Assumption","nodes",r.__row,r,scid+": "+nd+" drip loop"+(nd===1?"":"s")+" matched to the nearest attachment above (to be confirmed)");
   const base="SCID "+scid;let nm=base,k=2;while(names.has(nm.toLowerCase()))nm=base+" ("+k++ +")";names.add(nm.toLowerCase());
-  const p={id:nm,name:nm,nid:cleanTx(r.node_id),rows,result:null,done:false,src:file.name,sp:[],guys:[],cls:cleanTx(r.pole_class),ht:cleanTx(r.pole_height)};
+  const p={id:nm,name:nm,nid:cleanTx(r.node_id),rows,result:null,done:false,src:file.name,sp:[],guys:[],cls:cleanTx(r.pole_class),ht:cleanTx(r.pole_height),lat:parseFloat(r.latitude),lon:parseFloat(r.longitude)};
   poles.push(p);byNid.set(p.nid,p);
  });
  prog(40,"Reading spans…");await yieldUI();
@@ -863,6 +907,7 @@ function drawTiles(){
  el.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{otile=b.dataset.tile==="total"?null:otile===b.dataset.tile?null:b.dataset.tile;drawPoles();updHead()});
 }
 const poleItems=()=>{
+ if(window.geoRefresh)setTimeout(geoRefresh,0);
  const q=key(pq),nk=p=>natKey(p.name),byName=(x,y)=>nk(x)<nk(y)?-1:nk(x)>nk(y)?1:0;
  const rank=o=>p=>o[p.result||"none"];
  const rk={unrev:rank({none:0,fail:1,pass:2}),fail:rank({fail:0,none:1,pass:2}),pass:rank({pass:0,none:1,fail:2})};
@@ -875,6 +920,7 @@ function v2(){
  return `<details class="upl" id="upl" ${loaded&&!uplOpen?"":"open"}><summary><h2>Upload the Katapult Report</h2>${loaded?`<span class="ups">${esc(S.koe.name)} · ${S.poles.length} pole${S.poles.length===1?"":"s"} loaded</span>`:""}</summary>
  <p class="lead">Select the Katapult export with the three sheets nodes, connections and sections.</p>
  <input type="file" id="koefile" accept=".xlsx,.xlsm,.xls">
+ <div class="imgrow"><button type="button" class="btn" id="imgfold">Choose images folder</button><span id="imgst" class="nrd"></span><span class="nrd">Optional. Folder with the Katapult annotated images, for the image analysis.</span></div>
  <div class="total" id="koeprog" hidden><span id="kpt"></span><div class="bar"><i id="kpb" style="width:0%"></i></div><b id="kpp">0%</b></div>
  <p class="err" id="koeerr"></p>
  ${loaded?`<div class="kfiles">${S.files.map((f,i)=>`<div class="file kf"><div class="kfi"><b>${esc(f.name)}</b><span class="tag ok">Loaded</span><span>${fmt(f.size)}</span></div><div class="kbody"><div class="kfd">${f.modified?`<span><b>Last modified:</b> ${esc(fmtDT(f.modified,true))}</span>`:""}${f.loadedAt?`<span><b>Loaded:</b> ${esc(fmtDT(f.loadedAt,true))} (${f.mode==="append"?"appended":"overwrite"})</span>`:""}<span><b>Result:</b> ${f.poles} pole${f.poles===1?"":"s"} created${f.skipped?", "+f.skipped+" pole"+(f.skipped===1?"":"s")+" skipped":""}${f.ignored?", "+f.ignored+" row"+(f.ignored===1?"":"s")+" ignored":""}${f.spans?", "+f.spans+" span"+(f.spans===1?"":"s"):""}</span></div>${i===0?`<button class="btn" id="exlog">${DL}Export load log</button>`:""}</div></div>`).join("")}</div></details>
@@ -1507,6 +1553,7 @@ const VIEWS=[null,[v1,b1],[v2,b2],[v3,()=>{}],[v4,b4],[v5,()=>{}]];
 function render(){
  if(!reachable(S.step))S.step=1;
  renderRail();
+ if(window.geoSync)geoSync();
  const [v,b]=VIEWS[S.step];
  $("#main").innerHTML=`<button class="btn startover" id="reset" title="Clears this run. Saved standards are kept."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Start over</button>`+v();
  const rb=$("#reset");rb.onclick=()=>startOver(rb);
@@ -1781,6 +1828,336 @@ document.addEventListener("click",e=>{
  addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(check)}},{passive:true});
  document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details[name=pole]"))last=null},true);
 })();
+
+/* ---- Geo map (Step 2 only) ---- */
+const GEOC={pass:["#2E9E5B","Passed"],fail:["#D32F2F","Failed"],replace:["#7A3FB0","Replace (not reviewed)"],ovr:["#E08A00","Overridden (not reviewed)"],auto:["#3B5BDB","Auto Proposed (not reviewed)"],none:["#8A8DA3","Not reviewed"]};
+const geoSt=p=>{if(p.result==="pass")return"pass";if(p.result==="fail")return"fail";let o=null;try{o=outcomeOf(p)}catch(e){}
+ if((p.sugg&&p.sugg.type==="replace")||(o&&o.k==="replace"&&!p.sugg))return"replace";if(p.override)return"ovr";if(p.sugg)return"auto";return"none"};
+const GEO={map:null,base:null,layers:{},spanL:{},poleG:null,spanG:null,key:"",hl:null,tiles:{}};
+(function(){
+ const panel=()=>document.getElementById("geo"),btn=()=>document.getElementById("geoBtn"),isOpen=()=>panel().classList.contains("open");
+ const ok=p=>isFinite(p.lat)&&isFinite(p.lon);
+ function setBase(b){
+  if(!GEO.map)return;GEO.baseName=b;
+  if(GEO.tl)GEO.map.removeLayer(GEO.tl);
+  GEO.tl=b==="sat"?L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles &copy; Esri"}):L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles &copy; Esri"});
+  GEO.tl.addTo(GEO.map);GEO.tl.bringToBack();
+  panel().querySelectorAll(".gb").forEach(x=>{const on=x.dataset.base===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});
+ }
+ function msg(t){const m=document.getElementById("geomap");let d=m.querySelector(".geomsg");if(!t){if(d)d.remove();return}if(!d){d=document.createElement("div");d.className="geomsg";m.appendChild(d)}d.textContent=t}
+ const spanBad=cid=>S.poles.some(q=>(q.viol||[]).some(v=>v.mid===cid));
+ function build(){
+  const poles=S.poles.filter(ok);
+  GEO.poleG.clearLayers();GEO.spanG.clearLayers();GEO.layers={};GEO.spanL={};
+  poles.forEach(p=>{
+   const ring=L.circleMarker([p.lat,p.lon],{radius:10,weight:2,fill:false,color:"#888"}),dot=L.circleMarker([p.lat,p.lon],{radius:4,weight:1,color:"#fff",fillOpacity:1,fillColor:"#888"});
+   const g=L.layerGroup([ring,dot]);[ring,dot].forEach(m=>{m.on("click",()=>{const it=document.querySelector('.item.pole[data-id="'+(window.CSS&&CSS.escape?CSS.escape(p.id):p.id)+'"]');if(it){const d=it.querySelector("details");if(d)d.open=true;it.scrollIntoView({block:"center",behavior:"smooth"})}});m.bindTooltip(()=>esc(p.name)+" · "+GEOC[geoSt(p)][1]+(p.viol&&p.viol.length?" · "+p.viol.length+" failed":""),{direction:"top"})});
+   g.addTo(GEO.poleG);GEO.layers[p.id]={ring,dot,p};
+  });
+  Object.values(S.spans||{}).forEach(sp=>{
+   const a=sp.a,b=sp.b;if(![a.lat,a.lon,b.lat,b.lon].every(isFinite))return;
+   const l=L.polyline([[a.lat,a.lon],[b.lat,b.lon]],{weight:3,color:"#5A5E7A",opacity:.8});
+   l.bindTooltip(esc(a.nm)+" → "+esc(b.nm)+" · "+(sp.d!=null?sp.d+" ft":""),{sticky:true});
+   l.addTo(GEO.spanG);GEO.spanL[sp.id]=l;
+  });
+  GEO.key=poles.map(p=>p.id).join("|")+"#"+Object.keys(S.spans||{}).length;
+  const pts=poles.map(p=>[p.lat,p.lon]);if(pts.length)GEO.map.fitBounds(pts,{padding:[40,40],maxZoom:19});
+  const miss=S.poles.length-poles.length;msg(!S.poles.length?"No poles loaded yet.":!poles.length?"The poles have no coordinates. Reload the Katapult file.":"");
+  GEO.miss=miss;
+ }
+ function style(){
+  const cnt={};
+  Object.values(GEO.layers).forEach(({ring,dot,p})=>{const k=geoSt(p),c=GEOC[k][0];cnt[k]=(cnt[k]||0)+1;
+   const h=GEO.hl===p.id;ring.setStyle({color:c,weight:h?4:2,radius:h?18:10});dot.setStyle({fillColor:c});
+   if(ring._path)ring._path.classList.toggle("geoh",h);if(h){ring.bringToFront();dot.bringToFront()}});
+  Object.entries(GEO.spanL).forEach(([cid,l])=>{const bad=spanBad(cid),op=GEO.hl&&(S.poles.find(q=>q.id===GEO.hl)||{sp:[]}).sp.includes(cid);l.setStyle({color:bad?"#D32F2F":"#5A5E7A",dashArray:bad?"6 4":null,weight:op?6:3,opacity:op?1:.8})});
+  document.getElementById("geoleg").innerHTML=Object.keys(GEOC).filter(k=>cnt[k]).map(k=>`<span style="color:${GEOC[k][0]}"><i></i><b style="color:#222;font-weight:500">${GEOC[k][1]} (${cnt[k]})</b></span>`).join("")+`<span class="gl">${GEO.miss?GEO.miss+" without coordinates · ":""}dashed red line = span with a midspan failure</span>`;
+ }
+ window.geoRefresh=function(){
+  if(!GEO.map||!isOpen())return;
+  const key=S.poles.filter(ok).map(p=>p.id).join("|")+"#"+Object.keys(S.spans||{}).length;
+  if(key!==GEO.key)build();style();
+ };
+ window.geoHighlight=function(id,pan){
+  GEO.hl=id;if(!GEO.map||!isOpen())return;style();
+  const m=id&&GEO.layers[id];if(m&&pan!==false)GEO.map.panTo([m.p.lat,m.p.lon]);
+ };
+ function init(){
+  if(GEO.map)return true;
+  if(!window.L){msg("The map could not load. It needs an internet connection to download the map library.");return false}
+  GEO.map=L.map("geomap",{zoomControl:true,preferCanvas:false}).setView([39,-98],4);
+  GEO.poleG=L.layerGroup().addTo(GEO.map);GEO.spanG=L.layerGroup().addTo(GEO.map);
+  setBase("street");build();return true;
+ }
+ function setGeo(o){
+  panel().classList.toggle("open",o);panel().setAttribute("aria-hidden",String(!o));document.body.classList.toggle("geoopen",o);btn().setAttribute("aria-expanded",String(o));
+  if(o){
+   const ab=document.getElementById("act");if(ab&&ab.classList.contains("open"))document.getElementById("actclose").click();
+   if(init()){setTimeout(()=>{GEO.map.invalidateSize();geoRefresh();const op=document.querySelector(".item.pole details[open]");if(op)GEO.hl=op.closest(".item.pole").dataset.id;style();if(GEO.hl&&GEO.layers[GEO.hl])GEO.map.panTo([GEO.layers[GEO.hl].p.lat,GEO.layers[GEO.hl].p.lon])},260)}
+  }
+ }
+ window.geoSync=function(){const on=S.step===2;btn().hidden=!on;if(!on&&isOpen())setGeo(false)};
+ btn().onclick=()=>setGeo(!isOpen());
+ document.getElementById("geoclose").onclick=()=>{setGeo(false);btn().focus()};
+ panel().addEventListener("keydown",e=>{if(e.key==="Escape"){setGeo(false);btn().focus()}});
+ panel().querySelectorAll(".gb").forEach(b=>b.onclick=()=>setBase(b.dataset.base));
+ document.getElementById("geospans").onchange=e=>{if(!GEO.map)return;e.target.checked?GEO.spanG.addTo(GEO.map):GEO.map.removeLayer(GEO.spanG)};
+ document.addEventListener("toggle",e=>{const t=e.target;if(!t.matches||!t.matches("details[name=pole]"))return;const it=t.closest(".item.pole");if(!it)return;const id=it.dataset.id;
+  if(t.open)geoHighlight(id);else if(GEO.hl===id){GEO.hl=null;if(isOpen())style()}},true);
+ document.getElementById("actBtn").addEventListener("click",()=>{if(isOpen())setGeo(false)},true);
+ geoSync();
+})();
+
+/* ---- Katapult image + Gemini observations ---- */
+(function(){
+ const $$=id=>document.getElementById(id),bub=$$("aiBub"),win=$$("aiwin");
+ let files=[],dirH=null,cur=null;
+ const CFG=()=>{try{return JSON.parse(localStorage.getItem("koe-gemini")||"{}")}catch(e){return{}}};
+ const setCfg=o=>{try{localStorage.setItem("koe-gemini",JSON.stringify(Object.assign(CFG(),o)))}catch(e){}};
+ const pole=()=>S.poles.find(p=>p.id===openPole);
+ const norm=t=>String(t).toLowerCase().replace(/\.[a-z0-9]+$/,"").replace(/[_\s]+/g," ").trim();
+ const scidOf=n=>String(n).replace(/^scid\s*/i,"").replace(/\s*\(\d+\)\s*$/,"").trim().toLowerCase();
+ const brk=f=>[...String(f.name).matchAll(/\(([^()]+)\)/g)].map(m=>m[1].replace(/^\s*scid\s*/i,"").trim().toLowerCase());
+ const sameId=(a,b)=>a===b||(/^\d+$/.test(a)&&/^\d+$/.test(b)&&+a===+b);
+ function poleNo(p){return scidOf(p.name)}
+ function matches(p){
+  const id=scidOf(p.name),byId=files.filter(f=>brk(f).some(x=>sameId(x,id)));if(byId.length)return byId;
+  const sc=scidOf(p.name).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");if(!sc)return[];
+  const re=new RegExp("(^|[^a-z0-9-])(scid ?-?)?"+sc+"(?![a-z0-9]|-[0-9a-z])");
+  return files.filter(f=>re.test(norm(f.name)));
+ }
+ const updSt=()=>{const e=document.getElementById("imgst");if(e)e.textContent=files.length?files.length+" image"+(files.length===1?"":"s")+" loaded":"No images folder selected"};
+ window.aiStatus=updSt;
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#imgfold"))$$("aifold").onclick()});
+ window.aiSync=function(){updSt();bub.hidden=!(S.step===2&&openPole);if(bub.hidden&&!win.hidden)close()};
+ const _sp=showPole;showPole=function(){const r=_sp.apply(this,arguments);aiSync();return r};
+ const _rd=render;render=function(){const r=_rd.apply(this,arguments);aiSync();return r};
+ function md(t){
+  const e=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");let o="",ul=false;
+  String(t).split(/\r?\n/).forEach(l=>{
+   const h=l.match(/^#{1,4}\s*(.+)/),li=l.match(/^\s*[-*•]\s+(.+)/);
+   if(li){if(!ul){o+="<ul>";ul=true}o+="<li>"+e(li[1])+"</li>";return}
+   if(ul){o+="</ul>";ul=false}
+   if(h)o+="<h3>"+e(h[1])+"</h3>";else if(l.trim())o+="<p>"+e(l)+"</p>";
+  });
+  return o+(ul?"</ul>":"");
+ }
+ function showOut(){
+  const p=pole(),o=$$("aiout");if(!p){o.innerHTML="";return}
+  if(!files.length){o.innerHTML='<div class="aicall" role="alert"><b>Select the folder with the Katapult images first</b>No images folder has been selected. Close this window, click <b style="display:inline">Choose images folder</b> in the Katapult upload section on this step, and pick the folder that holds the annotated Katapult images. Chrome or Edge is recommended for the folder picker. The file name should contain the pole ID in brackets, for example Bloomington-IL-2528721_(1-15)_3542705.jpg for SCID 1-15 or Bloomington-IL-2528721_(002)_3542705.jpg for SCID 002. Then click the bubble again.</div>';return}
+  o.innerHTML=p.ai?`<div class="aimeta">${esc(p.ai.model)} · ${new Date(p.ai.at).toLocaleString()} · image ${esc(p.ai.img)} · AI observations, please verify</div>${md(p.ai.text)}`:'<p class="nrd">No analysis yet. Choose an image and click Analyze image.</p>';
+ }
+ function showImg(){
+  const p=pole(),box=$$("aiimg"),sel=$$("aisel");if(!p)return;
+  const m=matches(p);
+  sel.innerHTML=(m.length?'<optgroup label="Matching this pole">'+m.map(f=>`<option>${esc(f.name)}</option>`).join("")+"</optgroup>":"")+`<optgroup label="All loaded images (${files.length})">`+files.map(f=>`<option>${esc(f.name)}</option>`).join("")+"</optgroup>";
+  $$("aigo").disabled=!files.length;
+  const want=(p.aiImg&&files.find(f=>f.name===p.aiImg))||m[0]||null;
+  cur=p.id;
+  if(cur_url){URL.revokeObjectURL(cur_url);cur_url=null}
+  if(!want){sel.value="";box.innerHTML=`<div class="aimsg">${files.length?"No image found for "+esc(p.name)+". Pick one from the list above.":"No images folder selected. Use Choose images folder in the Katapult upload section on this step."}</div>`;sel_f=null;return}
+  sel.value=want.name;sel_f=want;cur_url=URL.createObjectURL(want);
+  box.innerHTML=`<img alt="Katapult annotated image of ${esc(p.name)}" src="${cur_url}">`;
+  box.querySelector("img").onclick=e=>e.target.classList.toggle("full");
+ }
+ let cur_url=null,sel_f=null;
+ function open(){
+  const p=pole();if(!p)return;
+  $$("aitl").textContent=p.name+" · Katapult image";win.hidden=false;win.setAttribute("aria-hidden","false");
+  const c=CFG();$$("aikey").value=c.key||"";$$("aimodel").value=c.model||"gemini-2.5-flash";$$("aisetbox").hidden=true;
+  $$("aistat").textContent="";showImg();showOut();$$("aigo").focus();
+ }
+ function close(){win.hidden=true;win.setAttribute("aria-hidden","true");if(cur_url){URL.revokeObjectURL(cur_url);cur_url=null}bub.focus&&!bub.hidden&&bub.focus()}
+ bub.onclick=open;$$("aiclose").onclick=close;
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!win.hidden){e.preventDefault();close()}});
+ $$("aiset").onclick=()=>{$$("aisetbox").hidden=!$$("aisetbox").hidden};
+ $$("aikey").onchange=e=>setCfg({key:e.target.value.trim()});$$("aimodel").onchange=e=>setCfg({model:e.target.value.trim()});
+ const addFiles=l=>{const im=[...l].filter(f=>/^image\//.test(f.type)||/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name));const m=new Map(files.map(f=>[f.name,f]));im.forEach(f=>m.set(f.name,f));files=[...m.values()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(!win.hidden){showImg()}updSt();$$("aistat").textContent=im.length+" image"+(im.length===1?"":"s")+" added ("+files.length+" loaded)"};
+ $$("aiup").onclick=()=>$$("aifiles").click();$$("aifiles").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+ $$("aifolder").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+ async function walk(h,out){for await(const [n,x] of h.entries()){if(x.kind==="file")out.push(await x.getFile());else if(x.kind==="directory")await walk(x,out)}}
+ const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open("koe-ai",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+ const idbSet=async h=>{try{const d=await idb();d.transaction("h","readwrite").objectStore("h").put(h,"dir")}catch(e){}};
+ const idbGet=async()=>{try{const d=await idb();return await new Promise(r=>{const q=d.transaction("h").objectStore("h").get("dir");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}};
+ async function readDir(h){
+  const out=[];await walk(h,out);addFiles(out);dirH=h;idbSet(h);$$("aifold").textContent="Choose folder";
+ }
+ $$("aifold").onclick=async()=>{
+  if(window.showDirectoryPicker){
+   try{
+    const saved=dirH||await idbGet();
+    if(saved&&await saved.queryPermission({mode:"read"})!=="denied"&&!files.length){if(await saved.requestPermission({mode:"read"})==="granted"){await readDir(saved);return}}
+    await readDir(await showDirectoryPicker({mode:"read"}));
+   }catch(e){if(e&&e.name!=="AbortError")$$("aistat").textContent="Could not read the folder: "+e.message}
+  }else $$("aifolder").click();
+ };
+ $$("aisel").onchange=()=>{const p=pole();if(p){p.aiImg=$$("aisel").value;save()}showImg()};
+ async function toB64(f){
+  const bm=await createImageBitmap(f),k=Math.min(1,2400/Math.max(bm.width,bm.height)),c=document.createElement("canvas");
+  c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));
+  return await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.readAsDataURL(b)});
+ }
+ function prompt(p){
+  const rows=p.rows.filter(r=>!(r.prop===undefined&&!r.cur)).map(r=>"- "+(r.c||"(unlabeled)")+": Existing "+(r.cur||"-")+(r.prop?", Proposed "+r.prop:"")).join("\n");
+  const sp=(p.sp||[]).map(c=>SPS()[c]).filter(Boolean).map(x=>"- "+spLabel(p,x)).join("\n");
+  return `You are helping a utility make-ready engineer review a Katapult pole photo that has been annotated with attachment labels and heights.
+Pole: ${p.name}${p.cls?", class "+p.cls:""}${p.ht?", height "+p.ht:""}.
+Data loaded in the workbook for this pole (from the Katapult export):
+${rows||"(none)"}
+${sp?"Spans:\n"+sp+"\n":""}
+Look at the image and answer with these sections, using short bullet points:
+## Observations
+What the image shows: the pole, the attachments, the equipment, the annotations and anything unusual.
+## Annotation check
+Compare what is written on the image with the data above. List matches, mismatches (different height or cable name), cables on the image that are missing from the data, and data rows not visible in the image.
+## Unclear or unreadable
+Anything you could not read or are not sure about.
+Do not invent values. If text is too small to read, say so. This is advisory and an engineer will verify it.`;
+ }
+ $$("aigo").onclick=async()=>{
+  const p=pole(),st=$$("aistat"),c=CFG();if(!p)return;
+  if(!c.key){$$("aisetbox").hidden=false;st.textContent="Add your Gemini API key in Settings first.";$$("aikey").focus();return}
+  if(!sel_f){st.textContent="Choose an image first.";return}
+  const btn=$$("aigo");btn.disabled=true;st.textContent="Analyzing…";
+  try{
+   const data=await toB64(sel_f),model=c.model||"gemini-2.5-flash";
+   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":c.key},body:JSON.stringify({contents:[{parts:[{text:prompt(p)},{inline_data:{mime_type:"image/jpeg",data}}]}],generationConfig:{temperature:.2}})});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
+   const t=((j.candidates||[])[0]||{}).content;const text=t&&t.parts?t.parts.map(x=>x.text||"").join(""):"";
+   if(!text)throw new Error("Gemini returned no text"+(j.promptFeedback&&j.promptFeedback.blockReason?" ("+j.promptFeedback.blockReason+")":""));
+   p.ai={at:Date.now(),model,img:sel_f.name,text};save();st.textContent="Done.";showOut();
+   if(typeof logAct==="function")logAct("Image analysis",p.name+": "+sel_f.name);
+  }catch(e){st.innerHTML='<span class="aierr">'+esc(e.message||String(e))+"</span>"}
+  btn.disabled=false;
+ };
+})();
+
+/* ---- Standards from Excel and import templates ---- */
+let xp=null;
+const XSECS=[["onPole","Clearance on pole",/clearance\s*on\s*pole|on\s*pole\s*clearance/i],["midspan","Midspan clearance",/mid\s*-?\s*span\s*clearance|midspan\s*ground/i],["qr","Q & R values",/\bq\s*(&|and)\s*r\b/i]];
+const rnorm=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const RALIAS={"low power to communication":"low power to top communication","transformer bottom to proposed cable":"transformer bottom to top communication","street light to top communication":"streetlight to top communication"};
+function ruleKnown(){const m=new Map();NWE_DATA.onPole.forEach(([n])=>m.set(rnorm(n),n));Object.keys(VCHK).concat(Object.keys(MIDF)).forEach(k=>{if(!m.has(k))m.set(k,k)});return m}
+function canonRule(name){
+ const kn=ruleKnown(),n0=rnorm(name);
+ if(kn.has(n0))return{name,how:"same"};
+ const n1=rnorm(String(name).replace(/\bcomm\b\.?/gi,"communication"));
+ if(kn.has(n1))return{name:kn.get(n1),how:"mapped"};
+ const a=RALIAS[n1];if(a&&kn.has(a))return{name:kn.get(a),how:"mapped"};
+ return{name,how:"none"};
+}
+function parseStdWb(wb,fname){
+ const clean=t=>String(t==null?"":t).replace(/[ ​]/g," ").replace(/\s+/g," ").trim();
+ const rowsOf=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:""});
+ const hasSec=rs=>rs.some(r=>XSECS.some(x=>x[2].test(clean(r[0]))&&clean(r[1])===""));
+ let name=wb.SheetNames.find(n=>/clear/i.test(n)&&hasSec(rowsOf(n)))||wb.SheetNames.find(n=>hasSec(rowsOf(n)));
+ if(!name)return{err:"No standard found. The file needs a sheet with section headings such as “CLEARANCE ON POLE” and “MIDSPAN CLEARANCE”, each followed by rows of name and length. Export the template from Settings, Templates."};
+ const out={sheet:name,title:"",desc:"",secs:{onPole:[],midspan:[],qr:[]},map:[],unused:[],skipped:[]};
+ let cur=null;
+ rowsOf(name).forEach((r,i)=>{
+  const a=clean(r[0]),bRaw=r[1],b=clean(bRaw);
+  if(!a&&!b)return;
+  if(/^standard name$/i.test(a)){out.title=b;return}
+  if(/^description$/i.test(a)){out.desc=b;return}
+  const sec=XSECS.find(x=>x[2].test(a));
+  if(sec&&b===""){cur=sec[0];return}
+  if(/^(name|description|rule|clearance)$/i.test(a)&&/^(value|length|inches|clearance|min)/i.test(b))return;
+  if(!cur){out.skipped.push({row:i+1,text:a+(b?" | "+b:""),why:"it is above the first section heading"});return}
+  if(!a||b===""){out.skipped.push({row:i+1,text:a||b,why:"a name or a length is missing"});return}
+  const L=parseLen(typeof bRaw==="number"?String(bRaw):b);
+  if(L==null){out.skipped.push({row:i+1,text:a+" | "+b,why:"the length is not like 40\" or 16' 6\""});return}
+  let nm=a;
+  if(cur==="onPole"){const c=canonRule(a);nm=c.name;if(c.how==="mapped")out.map.push({from:a,to:c.name});if(c.how==="none")out.unused.push(a)}
+  out.secs[cur].push({name:nm,inches:L});
+ });
+ if(!out.secs.onPole.length&&!out.secs.midspan.length&&!out.secs.qr.length)return{err:"The sheet “"+name+"” has section headings but no readable rows under them."};
+ out.title=out.title||String(fname||"Imported standard").replace(/\.[a-z0-9]+$/i,"");
+ return out;
+}
+const xpHtml=()=>{
+ if(!xp)return"";
+ if(xp.err)return`<div class="note" role="alert" style="margin:10px 0"><b>Could not read the Excel file.</b> ${esc(xp.err)}</div>`;
+ const c=k=>xp.secs[k].length,li=(a,f)=>a.length?`<ul style="margin:4px 0 8px 18px">${a.slice(0,12).map(f).join("")}${a.length>12?`<li>and ${a.length-12} more</li>`:""}</ul>`:"";
+ return`<div class="note" style="margin:10px 0"><b>Found a standard in ${esc(xp.file)}</b> (sheet “${esc(xp.sheet)}”): ${c("onPole")} clearance on pole, ${c("midspan")} midspan and ${c("qr")} Q &amp; R rows.
+ <div class="fld" style="margin-top:8px"><label>Name <input id="xpn" value="${esc(xp.title)}" style="min-width:300px"></label></div>
+ <div class="fld"><label>Description <input id="xpd" value="${esc(xp.desc)}" style="min-width:300px"></label></div>
+ ${xp.map.length?`<p style="margin:8px 0 2px"><b>Names matched to the checker’s rules:</b></p>${li(xp.map,m=>`<li>${esc(m.from)} → ${esc(m.to)}</li>`)}`:""}
+ ${xp.unused.length?`<p style="margin:8px 0 2px"><b>Kept in the standard, but the checker has no rule for them yet:</b></p>${li(xp.unused,u=>`<li>${esc(u)}</li>`)}`:""}
+ ${xp.skipped.length?`<p style="margin:8px 0 2px"><b>Rows skipped:</b></p>${li(xp.skipped,k=>`<li>row ${k.row}: ${esc(k.text)} (${esc(k.why)})</li>`)}`:""}
+ <div style="margin-top:10px;display:flex;gap:8px"><button class="btn pri" id="xpgo">Import standard</button><button class="btn" id="xpno">Cancel</button></div></div>`;
+};
+async function readStdXlsx(f){
+ try{
+  if(!window.XLSX)throw new Error("The Excel reader could not be loaded. Check your internet connection and reload the page.");
+  const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),r=parseStdWb(wb,f.name);
+  xp=r.err?{err:r.err}:Object.assign(r,{file:f.name});
+ }catch(e){xp={err:e.message||String(e)}}
+ smsg="";drawSettings();
+}
+function bindXp(){
+ const b=$("#xlsimp");if(!b)return;
+ b.onclick=()=>$("#xlsf").click();
+ $("#xlsf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)readStdXlsx(f)};
+ const go=$("#xpgo");if(go){
+  $("#xpno").onclick=()=>{xp=null;drawSettings()};
+  go.onclick=()=>{
+   const n=$("#xpn").value.trim(),d=$("#xpd").value.trim();
+   if(!n){$("#xpn").focus();return}
+   const cl={};XSECS.forEach(([k])=>{if(xp.secs[k].length)cl[k]=xp.secs[k]});
+   const nm=nameTaken(n)?uniq(n,new Set(S.cfgs.map(x=>key(x.name)))):n,id=uid();
+   S.cfgs.push({id,name:nm,desc:d,rules:fmtRules({clearances:cl})});openStd=id;xp=null;
+   smok=true;smsg="Imported “"+nm+"”.";logAct("Standard imported",nm);save();render();drawSettings();
+  };
+ }
+}
+const TPLS=[
+ {id:"std",t:"Standard (Excel)",f:"standards-template.xlsx",d:"Import from Excel on the Standards tab. Sections “CLEARANCE ON POLE”, “MIDSPAN CLEARANCE” and “Q & R VALUES”, each with a name and a length. Filled with the built-in NW Electric values so you can edit them.",w:"Settings, Standards, Import from Excel"},
+ {id:"kat",t:"Katapult export (Excel)",f:"katapult-export-template.xlsx",d:"Step 2, Upload the Katapult Report. Three sheets: nodes, connections and sections, with the columns the workbench reads and one example pole. The Instructions sheet explains each column.",w:"Step 2, Katapult Report"},
+ {id:"json",t:"Standards backup (JSON)",f:"standards-template.json",d:"Settings, Backup & Restore, Import. One standard with sample rows. Lengths are in inches.",w:"Settings, Backup & Restore"}
+];
+const NOTEMPL=[["O-Calc PDFs (Step 4)","PDF reports exported from O-Calc. Not a template; Step 4 is not built yet."],["Katapult images","A folder of images. The pole ID goes in brackets in the file name: Bloomington-IL-2528721_(1-15)_3542705.jpg is SCID 1-15, and ..._(002)_... is SCID 002."]];
+function tplHtml(){
+ return`<h3 style="margin-top:18px">Import templates</h3><p class="lead">Export a blank template for each file the workbench can import. Fill it in and import it where shown.</p>
+ <div class="acc">${TPLS.map(t=>`<div class="item" style="padding:12px 14px"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:240px"><b>${t.t}</b><div class="nrd" style="margin-top:2px">${esc(t.d)}</div><div class="nrd">Used in: ${esc(t.w)}</div></div><button class="btn" data-tpl="${t.id}">${DL}Export template</button></div></div>`).join("")}</div>
+ <h3 style="margin-top:18px">No template needed</h3><ul style="margin:4px 0 8px 18px">${NOTEMPL.map(x=>`<li><b>${x[0]}:</b> ${esc(x[1])}</li>`).join("")}</ul>
+ <p class="err ${smok?"ok":""}">${esc(smsg)}</p>`;
+}
+function saveBlob(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function xlsxBlob(wb){return new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+function tplBuild(id){
+ if(id==="json"){
+  return{name:"standards-template.json",blob:new Blob([JSON.stringify({app:"koe-ocalc-workbench",version:1,cfgs:[{name:"My standard",description:"Describe this standard",rules:{clearances:{onPole:[{name:"Low power to Top Communication",inches:40},{name:"Comm. Cable to Comm. Cable",inches:12}],midspan:[{name:"Highway",inches:222},{name:"Alley",inches:186}],qr:[{name:"Comm. Cable to Comm. Cable",inches:9}]}}}]},null,2)],{type:"application/json"})};
+ }
+ if(!window.XLSX)throw new Error("The Excel writer could not be loaded. Check your internet connection and reload the page.");
+ const wb=XLSX.utils.book_new(),W=(ws,w)=>{ws["!cols"]=w.map(x=>({wch:x}));return ws};
+ if(id==="std"){
+  const sec=(t,a)=>[[],[t,""]].concat(a.map(([n,v])=>[n,fmtLen(v)]));
+  const A=[["Standard name","My standard"],["Description","Describe this standard"]].concat(sec("CLEARANCE ON POLE",NWE_DATA.onPole),sec("MIDSPAN CLEARANCE",NWE_DATA.midspan),sec("Q & R VALUES",NWE_DATA.qr));
+  XLSX.utils.book_append_sheet(wb,W(XLSX.utils.aoa_to_sheet(A),[70,16]),"Clearances");
+  XLSX.utils.book_append_sheet(wb,W(XLSX.utils.aoa_to_sheet([["How to fill this in"],["1. Keep the section headings (CLEARANCE ON POLE, MIDSPAN CLEARANCE, Q & R VALUES) in column A with column B empty."],["2. Under each heading, put the rule name in column A and the length in column B, for example 40\" or 15' 6\" or 15’ 6”. A plain number is read as inches."],["3. On-pole rule names the checker knows (for example “Mid Span Power to Comm”, “Bolt to Bolt”) are matched automatically. Other names are kept but not checked yet."],["4. Midspan rows are the ground minimums offered per span, for example “Highway”."],["5. Rows 1 and 2 (Standard name, Description) are optional."],["6. Import it in Settings, Standards, Import from Excel."]]),[120]),"Instructions");
+  return{name:"standards-template.xlsx",blob:xlsxBlob(wb)};
+ }
+ const N=["job_name","node_id","scid","latitude","longitude","feedback","node_type","photo_count","main_photo","all_photos","Terminal Node Span Distance","date created","user created","method created","done","field_completed","internal_note","pole_class","pole_height","time_bucket","time_bucket_start","time_bucket_stop","time_bucket_user","span_distance","note","anc_elevation","anchor_eyes","existing_aux_eye","rod_size","sizes_of_attached_dn_guys","added_for_loading","pole_species","mr_state","POLE_TOP"];
+ for(let i=1;i<=17;i++)N.push("POA_"+i,"POA_"+i+"HT");
+ const C=["job_name","connection_id","node_id_1","node_id_2","feedback","date created","user created","method created","connection_type","span_distance","reference_type"];
+ const S2=["job_name","connection_id","latitude","longitude","feedback","crosses_over","photo_count","main_photo","all_photos","date created","user created","method created","field_completed","time_bucket","time_bucket_start","time_bucket_stop","time_bucket_user","mr_state"];
+ for(let i=1;i<=7;i++)S2.push("POA_"+i,"POA_"+i+"HT");
+ const row=(H,o)=>H.map(h=>o[h]==null?"":o[h]);
+ const pole=(id,sc,lat,lon,poa)=>{const o={job_name:"EXAMPLE",node_id:id,scid:sc,latitude:lat,longitude:lon,node_type:"pole",pole_class:"4",pole_height:"40",POLE_TOP:"38'-0\""};poa.forEach(([n,h],i)=>{o["POA_"+(i+1)]=n;o["POA_"+(i+1)+"HT"]=h});return row(N,o)};
+ const ex=[pole("node-1","1-1",39.8570,-88.9776,[["Primary","35'-0\""],["Neutral","34'-6\""],["Spectrum","22'-0\""]]),pole("node-2","1-2",39.8566,-88.9776,[["Primary","35'-0\""],["Neutral","34'-6\""],["Spectrum","21'-6\""]])];
+ XLSX.utils.book_append_sheet(wb,W(XLSX.utils.aoa_to_sheet([N].concat(ex)),N.map(h=>Math.max(10,h.length+2))),"nodes");
+ XLSX.utils.book_append_sheet(wb,W(XLSX.utils.aoa_to_sheet([C,row(C,{job_name:"EXAMPLE",connection_id:"conn-1",node_id_1:"node-1",node_id_2:"node-2",connection_type:"aerial cable",span_distance:150})]),C.map(h=>Math.max(12,h.length+2))),"connections");
+ XLSX.utils.book_append_sheet(wb,W(XLSX.utils.aoa_to_sheet([S2,row(S2,{job_name:"EXAMPLE",connection_id:"conn-1",latitude:39.8568,longitude:-88.9776,POA_1:"Primary",POA_1HT:"33'-6\"",POA_2:"Spectrum",POA_2HT:"19'-8\""})]),S2.map(h=>Math.max(12,h.length+2))),"sections");
+ XLSX.utils.book_append_sheet(wb,W(XLSX.utils.aoa_to_sheet([["What the workbench reads"],["Keep the three sheets named nodes, connections and sections. Delete the EXAMPLE rows and paste your Katapult export rows."],["nodes: node_id, scid (poles without a SCID are skipped), node_type (only “pole” rows become poles), latitude, longitude, pole_class, pole_height, POLE_TOP, and POA_1 / POA_1HT to POA_17 / POA_17HT (cable name and height such as 35'-6\")."],["connections: connection_id, node_id_1, node_id_2, connection_type (“aerial cable” for spans, “down guy” for anchors) and span_distance in feet."],["sections: connection_id (the span), latitude, longitude, crosses_over and POA_1 / POA_1HT to POA_7 / POA_7HT, one row per midspan reading."],["Other columns can stay empty. This template shows them so the layout matches a Katapult export."]]),[140]),"Instructions");
+ return{name:"katapult-export-template.xlsx",blob:xlsxBlob(wb)};
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest&&e.target.closest("[data-tpl]");if(!b)return;
+ try{const t=tplBuild(b.dataset.tpl);saveBlob(t.name,t.blob);smok=true;smsg="Exported "+t.name+"."}catch(err){smok=false;smsg=err.message||String(err)}
+ drawSettings();
+});
 /* ---- suggest Proposed ---- */
 const MOVABLE=new Set(["comm","commarm","sdrip","rdrip","xdrip","sldrip"]);
 function solveRows(p,rows,ctx,o){
@@ -1989,7 +2366,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[da
  document.addEventListener("pointermove",e=>{if(!g)return;calcPos.x=e.clientX-g.x;calcPos.y=e.clientY-g.y;placeCalc()});
  document.addEventListener("pointerup",()=>{g=null});
 })();
-$("#settingsBtn").onclick=()=>{stab="std";sq="";pend=null;smsg="";undoL=[];drawSettings();dlg.showModal()};
+$("#settingsBtn").onclick=()=>{stab="std";sq="";pend=null;xp=null;smsg="";undoL=[];drawSettings();dlg.showModal()};
 async function readImport(f){
  try{const j=JSON.parse(await f.text());
   let l=Array.isArray(j.cfgs)?j.cfgs:(j&&j.name?[j]:null);if(!l)throw 0;
@@ -2003,11 +2380,12 @@ function drawSettings(){
  const sc0=dlg.scrollTop;
  const T=stab==="std",vis=S.cfgs.filter(x=>!sq||key(x.name+" "+x.desc).includes(key(sq)));
  let h=`<div class="dh"><h2>Settings</h2><button class="link" id="dclose">Close</button></div>
- <div class="tabs" role="tablist"><button class="tab ${T?"on":""}" role="tab" aria-selected="${T}" data-t="std">Standards</button><button class="tab ${T?"":"on"}" role="tab" aria-selected="${!T}" data-t="bak">Backup &amp; Restore</button></div>`;
- if(T)h+=`<div class="hrow"><h3>Standards</h3><span class="hbtns"><button class="btn" id="newcfg">${PLUS}Create new standard</button></span></div>
- <input id="sq" class="sq" type="search" placeholder="Search standards by name or description" value="${esc(sq)}" aria-label="Search standards">
+ <div class="tabs" role="tablist"><button class="tab ${T?"on":""}" role="tab" aria-selected="${T}" data-t="std">Standards</button><button class="tab ${stab==="bak"?"on":""}" role="tab" aria-selected="${stab==="bak"}" data-t="bak">Backup &amp; Restore</button><button class="tab ${stab==="tpl"?"on":""}" role="tab" aria-selected="${stab==="tpl"}" data-t="tpl">Templates</button></div>`;
+ if(T)h+=`<div class="hrow"><h3>Standards</h3><span class="hbtns"><button class="btn" id="xlsimp" title="Import a standard from an Excel file">${LOAD}Import from Excel</button><input type="file" id="xlsf" accept=".xlsx,.xlsm,.xls" hidden><button class="btn" id="newcfg">${PLUS}Create new standard</button></span></div>
+ ${xpHtml()}<input id="sq" class="sq" type="search" placeholder="Search standards by name or description" value="${esc(sq)}" aria-label="Search standards">
  ${undoL.length?`<div class="undo" role="status"><span>Deleted \u201c${esc(undoL[undoL.length-1].c.name)}\u201d.</span><button class="btn" id="undo">Undo</button></div>`:""}
  <div class="acc">${vis.length?vis.map(x=>`<div class="item"><details name="std" data-id="${esc(x.id)}" ${openStd===x.id?"open":""}><summary>${esc(x.name)}</summary><div class="accb"><div class="tbl" style="margin-top:6px;border-top:0"><div class="tr ro"><div class="lb">Name</div><div class="vl">${esc(x.name)}</div></div><div class="tr ro"><div class="lb">Description</div><div class="vl">${vh("desc",x.desc)}</div></div></div>${rulesView(x.rules,null,false)}</div></details><button class="del" data-d="${esc(x.id)}" title="Delete" aria-label="Delete ${esc(x.name)}">${TRASH}</button><button class="dlb" data-dl="${esc(x.id)}" title="Export" aria-label="Export ${esc(x.name)}">${DL}</button></div>`).join(""):'<p class="saved">'+(S.cfgs.length?"No standards match your search.":"No standards yet.")+'</p>'}</div>`;
+ else if(stab==="tpl")h+=tplHtml();
  else h+=`<h3 style="margin-top:18px">Backup and transfer</h3>
  <p class="lead">Export baseline saves all your standards and your current selection as one file. Import it in another browser or on another machine to get the same setup.</p>
  <button class="btn" id="dl">Export baseline</button>
@@ -2023,6 +2401,7 @@ function drawSettings(){
  dlg.innerHTML=h;dlg.scrollTop=sc0;
  $("#dclose").onclick=()=>dlg.close();
  dlg.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{stab=b.dataset.t;smsg="";drawSettings();dlg.scrollTop=0});
+ bindXp();
  if(T){
   dlg.querySelectorAll("details[data-id]").forEach(d=>d.ontoggle=()=>{if(d.open)openStd=d.dataset.id;else if(openStd===d.dataset.id)openStd=null});
   dlg.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>twoStep(b,()=>{const id=b.dataset.d,i=S.cfgs.findIndex(c=>c.id===id);if(i<0)return;const c=S.cfgs[i],sel=S.cfg===id;undoL.push({c,i,sel,work:sel?S.work:null});S.cfgs.splice(i,1);if(sel){S.cfg=null;S.work=null}if(openStd===id)openStd=null;save();render();drawSettings()},"Confirm delete"));
@@ -2040,6 +2419,7 @@ function drawSettings(){
   };
   return;
  }
+ if(stab==="tpl")return;
  $("#dlall").onclick=()=>saveFile("koe-workbench-standards.json",JSON.stringify({app:"koe-ocalc-workbench",version:1,exportedAt:new Date().toISOString(),cfgs:S.cfgs.map(x=>({id:x.id,name:x.name,desc:x.desc,rules:parseR(x.rules)}))},null,2),"application/json");
  $("#dl").onclick=()=>saveFile("koe-workbench-baseline.json",JSON.stringify({app:"koe-ocalc-workbench",version:1,exportedAt:new Date().toISOString(),selected:S.cfg,cfgs:S.cfgs},null,2),"application/json");
  $("#impf").onchange=e=>{const f=e.target.files[0];if(f)readImport(f)};
@@ -2178,7 +2558,7 @@ gen:`<h3>General</h3>
 set:`<h3>Settings</h3>
 <p>Click <b>Settings</b> (top right) . It has two tabs: <b>Standards</b> to manage your standards, and <b>Backup &amp; Restore</b> to move them between computers or reset them.</p>
 <h4>Standards tab: create, export and delete</h4>
-<ul><li>Each standard is a row in a list. Click a row to open it and see its description and rules. The rules are shown as tables of Standard and Value. Settings only shows them. To change a value, choose the standard on Step 1 and edit it there. Only one is open at a time.</li><li><b>Search:</b> type in the search box above the list to filter by name or description.</li><li><b>Export:</b> move your mouse over a standard. A small round export button appears at its top right corner, next to the bin. Click it to save that standard as its own file. It can be imported on the Backup &amp; Restore tab. To save every standard at once, use <b>Export all</b> on that tab.</li><li><b>Create new standard:</b> opens a form. Enter a name and a short description, then fill in the three clearance lists: <b>Clearance on pole</b>, <b>Midspan clearance</b> and <b>Q &amp; R values</b>. Each row is a description and a length. Click <b>Add row</b> for more, and the round cross to remove a row. Then click <b>Add</b>. Click <b>Cancel</b> to close without saving.</li><li><b>Lengths</b> can be typed like <code>40"</code>, <code>5'</code> or <code>16' 6"</code>. They are saved in inches. Empty rows are ignored.</li><li><b>Other rules (JSON, optional)</b> at the bottom of the form is for rules that are not clearances, such as PDF reading.</li><li><b>Load standard</b> (in that form): type to search, then pick an existing standard, and the form fills in with its details. Handy for making a variation. Change the name before adding.</li><li><b>Delete:</b> move your mouse over a standard. A small round bin button appears at its top right corner. Click it, then click again to confirm. The bin turns red when you point at it. On a touch screen the buttons are always visible.</li><li><b>Undo:</b> after a delete, an <b>Undo</b> bar appears above the list. Click it to bring the standard back in its old place. Undo is available until you close Settings.</li><li><b>Names must be unique.</b> Capital letters do not count, so “Route A” and “route a” are the same name.</li></ul>
+<ul><li><b>Import from Excel:</b> on the Standards tab, <b>Import from Excel</b> reads a sheet like your NESC file: a heading such as “CLEARANCE ON POLE” or “MIDSPAN CLEARANCE”, then rows with the rule name in column A and the length in column B (40", 15’ 6”). You can check and rename it before it is added. Names the checker knows are matched automatically (for example “Low power to Communication”); other names are kept but not checked yet.</li><li><b>Templates:</b> the Templates tab exports a blank template for each import: Standard (Excel), Katapult export (Excel) and Standards backup (JSON).</li><li>Each standard is a row in a list. Click a row to open it and see its description and rules. The rules are shown as tables of Standard and Value. Settings only shows them. To change a value, choose the standard on Step 1 and edit it there. Only one is open at a time.</li><li><b>Search:</b> type in the search box above the list to filter by name or description.</li><li><b>Export:</b> move your mouse over a standard. A small round export button appears at its top right corner, next to the bin. Click it to save that standard as its own file. It can be imported on the Backup &amp; Restore tab. To save every standard at once, use <b>Export all</b> on that tab.</li><li><b>Create new standard:</b> opens a form. Enter a name and a short description, then fill in the three clearance lists: <b>Clearance on pole</b>, <b>Midspan clearance</b> and <b>Q &amp; R values</b>. Each row is a description and a length. Click <b>Add row</b> for more, and the round cross to remove a row. Then click <b>Add</b>. Click <b>Cancel</b> to close without saving.</li><li><b>Lengths</b> can be typed like <code>40"</code>, <code>5'</code> or <code>16' 6"</code>. They are saved in inches. Empty rows are ignored.</li><li><b>Other rules (JSON, optional)</b> at the bottom of the form is for rules that are not clearances, such as PDF reading.</li><li><b>Load standard</b> (in that form): type to search, then pick an existing standard, and the form fills in with its details. Handy for making a variation. Change the name before adding.</li><li><b>Delete:</b> move your mouse over a standard. A small round bin button appears at its top right corner. Click it, then click again to confirm. The bin turns red when you point at it. On a touch screen the buttons are always visible.</li><li><b>Undo:</b> after a delete, an <b>Undo</b> bar appears above the list. Click it to bring the standard back in its old place. Undo is available until you close Settings.</li><li><b>Names must be unique.</b> Capital letters do not count, so “Route A” and “route a” are the same name.</li></ul>
 <p>Saving checks every length and any other JSON rules. If something is wrong, you will see what to fix. The clearances are saved in the rules like this. The other rules are only an example, because that format is still being decided:</p>
 <pre><code>{
   "clearances": {
@@ -2219,7 +2599,7 @@ s1:`<h3>Step 1. Configuration (choose a standard)</h3>
 <ul><li><b>Overwrite:</b> updates that standard in Settings.</li><li><b>Add as new standard:</b> asks for a new, unique name, saves it in Settings and selects it.</li><li><b>Cancel:</b> goes to the next step using your changes, but saves nothing in Settings.</li></ul>
 <div class="co"><p><b>Tip:</b> a length must be a real length like <code>40"</code>, and any <b>Other rules (JSON)</b> must be valid JSON, before you can continue.</p></div>`,
 s2:`<h3>Step 2. Input Pole Data</h3>
-<p>Use the file button to select the file. Accepted types: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>. The file stays in your browser and is not sent anywhere. The file must be the Katapult export with three sheets: <b>nodes</b>, <b>connections</b> and <b>sections</b>. Each pole with a SCID becomes one pole. Poles without a SCID are skipped and listed in the load log, which is exported as <code>koe-load-log.csv</code> with the row, node ID and latitude/longitude. Attachments with an empty height are ignored.</p><ul><li><b>Midspan:</b> each pole has a Midspan area under its table, with one block per span (for example “Span to 1-4 · 156.2 ft”) and one row per cable in each midspan reading (Existing Height only; Proposed midspan heights are edited in the diagram). When you scroll to a span in the list, the side panel scrolls to that span’s diagram. A span belongs to both poles it connects, so it shows on both. Below the pole diagram there is a midspan diagram for each span, with Existing on top and Proposed below. It works like the pole diagram: click or drag a Proposed height, enlarge, calculator and reset.</li><li><b>Ground minimum:</b> each span uses a ground minimum from the Standard (default “NWE to NWE”). Change it per span with the Ground minimum list. It is also the lowest height a communication cable may be lowered to.</li><li><b>Review:</b> a pole whose only failures are midspan or anchor failures gets the outcome Review. Moving cables on the pole cannot fix them, so there is no Suggest Proposed for them.</li><li><b>Plain drip loops</b> are connected to the nearest attachment above them. <b>Names</b> ignore spaces and capital letters.</li><li><b>Pending points:</b> the Activity panel has a temporary section listing points still to be confirmed. Step 3 stays locked until each is ticked. This section will be removed when development is complete.</li></ul>
+<p>Use the file button to select the file. Accepted types: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>. The file stays in your browser and is not sent anywhere. The file must be the Katapult export with three sheets: <b>nodes</b>, <b>connections</b> and <b>sections</b>. Each pole with a SCID becomes one pole. Poles without a SCID are skipped and listed in the load log, which is exported as <code>koe-load-log.csv</code> with the row, node ID and latitude/longitude. Attachments with an empty height are ignored.</p><ul><li><b>Midspan:</b> each pole has a Midspan area under its table, with one block per span (for example “Span to 1-4 · 156.2 ft”) and one row per cable in each midspan reading (Existing Height only; Proposed midspan heights are edited in the diagram). When you scroll to a span in the list, the side panel scrolls to that span’s diagram. A span belongs to both poles it connects, so it shows on both. Below the pole diagram there is a midspan diagram for each span, with Existing on top and Proposed below. It works like the pole diagram: click or drag a Proposed height, enlarge, calculator and reset.</li><li><b>Ground minimum:</b> each span uses a ground minimum from the Standard (default “NWE to NWE”). Change it per span with the Ground minimum list. It is also the lowest height a communication cable may be lowered to.</li><li><b>Review:</b> a pole whose only failures are midspan or anchor failures gets the outcome Review. Moving cables on the pole cannot fix them, so there is no Suggest Proposed for them.</li><li><b>Plain drip loops</b> are connected to the nearest attachment above them. <b>Names</b> ignore spaces and capital letters.</li><li><b>Geo map:</b> on this step, the green <b>Geo</b> tab on the right opens a map (60% of the screen, over the page). Each pole is a dot inside a ring, colored by status: Passed, Failed, Replace, Overridden, Auto Proposed or Not reviewed. Spans are lines between poles; a dashed red line is a span with a midspan failure. Opening a pole in the list highlights it on the map, and clicking a pole on the map opens it in the list. Switch between Street and Satellite at the top. The map needs an internet connection. Poles loaded before this version need the file to be loaded again to get coordinates.</li><li><b>Katapult image and AI observations:</b> while a pole is open, a round button appears at the bottom left. It opens a window with the pole’s Katapult image on the right. Load images with <b>Choose images folder</b> in the Katapult upload section of this step (Chrome or Edge recommended); a file is matched to a pole by the pole ID in brackets in its name: “Bloomington-IL-2528721_(1-15)_3542705.jpg” is SCID 1-15 and “Bloomington-IL-2528721_(002)_3542705.jpg” is SCID 002. A name that contains the pole name, such as “SCID 1-15.png”, also works. <b>Analyze image</b> sends the image and the pole’s loaded cable data to Gemini and lists observations and an annotation check. Add your Gemini API key under Settings in that window (kept only in this browser). The result is saved on the pole, is advisory (“AI observations, please verify”) and never changes a pole’s status. Pole images and data go to Google, so check that your company allows this.</li><li><b>Pending points:</b> the Activity panel has a temporary section listing points still to be confirmed. Step 3 stays locked until each is ticked. This section will be removed when development is complete.</li></ul>
 <h4>After loading</h4>
 <ul><li>The file name, size, last modified time and load time are shown. The browser does not share the folder path, so only the name is available.</li><li><b>Load another file:</b> choose it with the file button. You can <b>Append</b> (add the new poles, renaming a duplicate like “SCID 1-2 (2)”) or <b>Overwrite</b> (replace everything).</li><li><b>Export load log</b> (under the file name) saves a .txt file listing each sheet: loaded with its cable count, skipped, or rows ignored with their Excel row numbers.</li></ul>
 <p class="ex"><b>Example:</b> <code>Route12_Katapult.xlsx</code></p>
@@ -2277,4 +2657,3 @@ render();
 </script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="4ce30824-9294-40f4-ae9f-6ffbdf3f5f57" data-app-host="app.netlify.com" data-account-tier="free"></script>
